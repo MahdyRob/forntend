@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html class="dark" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>HumanizeAI Main Interface - Rounded Corners (Dark Mode)</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,typography"></script>
+<script>
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                colors: {
+                    primary: {
+                        DEFAULT: "#818cf8", // A slightly lighter indigo for dark mode pop
+                        dark: "#6366f1",
+                    },
+                    "background-light": "#f8fafc", // slate-50
+                    "background-dark": "#0f172a", // slate-900
+                    "surface-dark": "#1e293b", // slate-800
+                    "textarea-dark": "#262c40", // Deep muted purple-blue for text areas
+                },
+                fontFamily: {
+                    display: ["Poppins", "sans-serif"],
+                },
+                borderRadius: {
+                    DEFAULT: "0.5rem", // 8px
+                    '4xl': '2rem', // 32px
+                },
+                boxShadow: {
+                    none: 'none',
+                    'strong-dark': '0 10px 15px -3px rgba(0, 0, 0, 0.2), 0 4px 6px -4px rgba(0, 0, 0, 0.2), inset 0 1px 0 0 rgba(255, 255, 255, 0.07)',
+                }
+            },
+        },
+    };
+</script>
+<style>
+    .material-symbols-outlined {
+        font-variation-settings:
+            'FILL' 1,
+            'wght' 400,
+            'GRAD' 0,
+            'opsz' 24
+    }
+</style>
+</head>
+<body class="font-display bg-background-dark text-slate-300 antialiased">
+<div class="relative min-h-screen flex flex-col">
+<div class="absolute inset-0 z-[-1] overflow-hidden">
+<div class="absolute top-[-20%] left-[-10%] w-[500px] h-[500px] bg-gradient-to-tr from-indigo-900/40 via-purple-900/20 to-transparent rounded-full blur-3xl opacity-50"></div>
+<div class="absolute bottom-[-10%] right-[-10%] w-[600px] h-[600px] bg-gradient-to-bl from-sky-900/40 via-blue-900/20 to-transparent rounded-full blur-3xl opacity-40"></div>
+</div>
+<header class="w-full bg-slate-900/50 border-b border-slate-700 backdrop-blur-sm sticky top-0 z-10">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8">
+<div class="flex items-center justify-between h-16">
+<div class="flex items-center">
+<span class="material-symbols-outlined text-primary text-2xl mr-2">auto_awesome</span>
+<span class="text-xl font-bold text-white">HumanizeAI</span>
+</div>
+<div class="flex items-center gap-4">
+<a class="text-sm font-medium text-slate-300 hover:text-primary transition-colors" href="#">
+                        ABOUT
+                    </a>
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-slate-400 text-xl">light_mode</span>
+<button aria-checked="false" class="bg-slate-700 relative inline-flex h-6 w-11 flex-shrink-0 cursor-pointer rounded-full border-2 border-transparent transition-colors duration-200 ease-in-out focus:outline-none focus:ring-2 focus:ring-primary focus:ring-offset-2 focus:ring-offset-background-dark" role="switch" type="button">
+<span class="pointer-events-none relative inline-block h-5 w-5 transform rounded-full bg-slate-400 shadow ring-0 transition duration-200 ease-in-out translate-x-5">
+<span aria-hidden="true" class="absolute inset-0 flex h-full w-full items-center justify-center transition-opacity">
+<span class="material-symbols-outlined text-sm text-slate-800">dark_mode</span>
+</span>
+</span>
+</button>
+<span class="material-symbols-outlined text-primary text-xl">dark_mode</span>
+</div>
+</div>
+</div>
+</div>
+</header>
+<main class="flex-grow w-full">
+<div class="container mx-auto px-4 sm:px-6 lg:px-8 py-8 md:py-12">
+<div class="bg-surface-dark/60 p-6 md:p-8 rounded-4xl border border-slate-700 shadow-xl backdrop-blur-lg">
+<div class="flex flex-col md:flex-row md:items-end justify-between gap-4 mb-8">
+<div class="w-full md:w-auto">
+<label class="block text-sm font-medium text-slate-400 mb-2" for="tone">Tone</label>
+<div class="relative">
+<select class="w-full md:w-64 appearance-none pl-4 pr-10 py-2.5 text-base border-slate-600 focus:outline-none focus:ring-2 focus:ring-primary/80 focus:border-primary rounded-xl bg-slate-800 text-slate-200 shadow-none" id="tone" name="tone">
+<option>Standard</option>
+<option>Friendly</option>
+<option>Formal</option>
+<option>Casual</option>
+</select>
+<div class="pointer-events-none absolute inset-y-0 right-0 flex items-center px-3 text-slate-400">
+<span class="material-symbols-outlined text-base">expand_more</span>
+</div>
+</div>
+</div>
+<button class="w-full md:w-auto flex items-center justify-center gap-2 bg-primary text-white font-medium py-2.5 px-6 rounded-xl hover:bg-primary/90 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-primary focus:ring-offset-background-dark transition-all duration-200 ease-in-out">
+<span class="material-symbols-outlined text-xl">auto_fix_high</span>
+<span>Humanize</span>
+</button>
+</div>
+<div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+<div class="flex flex-col">
+<label class="block text-sm font-medium text-slate-400 mb-2" for="source-text">Source Text</label>
+<textarea class="flex-grow w-full p-4 border-0 rounded-4xl bg-textarea-dark focus:ring-2 focus:ring-primary/80 focus:border-primary transition-colors resize-none text-slate-300 placeholder:text-slate-500 shadow-strong-dark" id="source-text" placeholder="Enter text to rewrite..." rows="12"></textarea>
+</div>
+<div class="flex flex-col">
+<label class="block text-sm font-medium text-slate-400 mb-2" for="humanized-output">Humanized Output</label>
+<div class="flex-grow w-full p-4 border-0 rounded-4xl bg-textarea-dark/70 shadow-strong-dark" id="humanized-output">
+<p class="text-slate-500">Result will appear here...</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+</main>
+</div>
+
+</body></html>
